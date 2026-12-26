@@ -1,17 +1,18 @@
 [package]
 name = "kawanan-app"
-version = "0.1.0"
+version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+description = "Kawanan app layer: market data, news, calendar, pipeline and broker execution"
 
 [features]
 default = []
 stockbit-trading = []
 
 [dependencies]
-kawanan-core = { path = "../kawanan-core" }
+kawanan-core.workspace = true
 anyhow.workspace = true
 thiserror.workspace = true
 serde.workspace = true

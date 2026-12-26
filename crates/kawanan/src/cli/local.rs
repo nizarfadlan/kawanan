@@ -476,8 +476,8 @@ pub struct Init {
     force: bool,
 }
 
-const YAML_TEMPLATE: &str = include_str!("../../../../kwn.example.yaml");
-const ENV_TEMPLATE: &str = include_str!("../../../../.env.example");
+const YAML_TEMPLATE: &str = include_str!("../../templates/kwn.example.yaml");
+const ENV_TEMPLATE: &str = include_str!("../../templates/env.example");
 
 impl RunAsyncWith<&Ctx> for Init {
     type Output = Result<u8>;
