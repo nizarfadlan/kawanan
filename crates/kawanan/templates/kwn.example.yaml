@@ -1,0 +1,92 @@
+# Kawanan - configuration
+# Every value here has a sensible default; delete what you don't need.
+# Two hunts' worth of guidance: crypto (active) and IDX stocks (commented below).
+
+llm:
+  provider: offline           # credential-free templates; use a hosted/local provider for LLM research
+  model: offline
+  temperature: 0.8
+  # base_url: http://localhost:11434/v1   # for ollama / lmstudio / custom OpenAI-compatible servers
+
+data:
+  source: binance             # synthetic | csv | binance | ajaib | yahoo | stockbit
+  market: crypto              # crypto | idx | generic (sets annualization: 365d/24h, 242d/5h20m, 252d/6.5h)
+  symbols: [BTCUSDT, ETHUSDT, SOLUSDT]
+  interval: 1d
+  start: "2019-01-01"
+  # path: ./data              # csv source: a file, or a folder with SYMBOL.csv / SYMBOL.parquet
+  #
+  # IDX alternative (also set backtest.fee_bps: 20, slippage_bps: 10):
+  # source: yahoo
+  # market: idx
+  # symbols: [BBCA.JK, BBRI.JK, TLKM.JK, ASII.JK, BMRI.JK]
+
+swarm:
+  agents:                     # add your own: any snake_case name becomes a custom researcher
+    - momentum_hunter
+    - mean_reversion_sniper
+    - volatility_breakout
+    - fair_value_arbitrageur
+    - regime_switcher
+    - seasonality_miner
+  strategies_per_agent: 6
+  generations: 3              # evolution rounds per cycle (leaders + rejects are fed back)
+  evolve_top_k: 8
+  concurrency: 6              # parallel LLM calls
+
+backtest:
+  fee_bps: 10                 # per side
+  slippage_bps: 5             # per side
+  allow_short: false          # spot crypto and IDX cannot short
+  oos_fraction: 0.3           # inner development validation, not the final holdout
+  wf_folds: 5
+  final_holdout_fraction: 0.2
+  cpcv_groups: 6
+  cpcv_test_groups: 2
+  cpcv_embargo_fraction: 0.01
+
+gate:                         # a strategy must pass ALL of these to be called a winner
+  min_trades: 20
+  min_sharpe_is: 0.5
+  min_sharpe_oos: 0.5
+  max_drawdown: 0.35
+  min_wf_positive: 0.6        # share of walk-forward periods with positive Sharpe
+  min_dsr: 0.90               # Deflated Sharpe Ratio (multiple-testing / luck filter)
+  min_stress_sharpe: 0.25     # Sharpe with 2x fees + slippage
+  min_cpcv_median_sharpe: 0.0
+  min_cpcv_positive_paths: 0.6
+
+portfolio:
+  sizing_mode: fractional_kelly
+  kelly_fraction: 0.25
+  target_annual_vol: 0.10
+  max_gross_exposure: 0.50
+  max_symbol_exposure: 0.10
+  pairs:
+    - kind: pair
+      symbol_a: BTCUSDT
+      symbol_b: ETHUSDT
+      hedge_lookback: 60
+      entry_z: 2.0
+      exit_z: 0.5
+      max_hold_bars: null
+
+execution:
+  session_loss_limit: 0.05
+  opening_window_minutes: 5
+  poll_seconds: 5.0
+  order_timeout_seconds: 60.0
+
+news:
+  enabled: false              # optional post-selection commentary; requires native model tools
+
+# net:
+#   proxy: socks5://127.0.0.1:1080      # http/https/socks5; applies to every outbound request
+#   proxy_for: {bisnis: http://127.0.0.1:8080}
+
+runtime:
+  # database_url: postgres://kawanan:kawanan@localhost:5432/kawanan   # DATABASE_URL env wins
+  reports_dir: reports
+  workers: 0                  # backtest threads, 0 = auto
+  parallel_symbols: 3         # markets hunted at the same time
+  interval_minutes: 60        # --forever: pause between hunts

@@ -1,10 +1,12 @@
 [package]
 name = "kawanan-core"
-version = "0.1.0"
+version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+description = "Kawanan core: backtest engine, robustness gate and strategy DSL"
+exclude = ["target-*"]
 
 [dependencies]
 thiserror.workspace = true

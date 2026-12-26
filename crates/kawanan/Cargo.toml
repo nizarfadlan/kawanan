@@ -1,11 +1,14 @@
 [package]
 name = "kawanan"
-version = "0.1.0"
+version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 description = "Kawanan: an LLM agent swarm that hunts trading strategies (crypto and IDX)"
+readme = "../../README.md"
+keywords = ["trading", "backtesting", "crypto", "llm", "cli"]
+categories = ["command-line-utilities", "finance"]
 
 [lib]
 name = "kawanan"
@@ -20,8 +23,8 @@ default = []
 stockbit-trading = ["kawanan-app/stockbit-trading"]
 
 [dependencies]
-kawanan-core = { path = "../kawanan-core" }
-kawanan-app = { path = "../kawanan-app" }
+kawanan-core.workspace = true
+kawanan-app.workspace = true
 anyhow.workspace = true
 serde.workspace = true
 serde_json.workspace = true
