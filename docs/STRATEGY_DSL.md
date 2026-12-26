@@ -70,5 +70,14 @@ before backtesting, with an error message the agents learn from.
 
 ## Add an indicator
 
-Add a function to `src/atsa/dsl/indicators.py` (make it causal), register it in `FUNCTIONS` in `src/atsa/dsl/expr.py`
-with an argument signature (`"si"` = series + int), and it automatically shows up in the agents' prompts.
+Add a function to `crates/kawanan-core/src/dsl/indicators.rs` (make it causal) and register it in the function table
+in `crates/kawanan-core/src/dsl/eval.rs` with an argument signature (`"si"` = series + int, `"f"` = float literal,
+`"s"` = series), and it automatically shows up in the agents' prompts.
+
+## Try a strategy file
+
+```bash
+kwn backtest examples/strategies/rsi_dip.json --symbol BTCUSDT
+```
+
+Limits: 600 characters per expression, 40 function calls, periods 1–1000.

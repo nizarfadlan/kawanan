@@ -1,0 +1,68 @@
+[package]
+name = "kawanan"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Kawanan: an LLM agent swarm that hunts trading strategies (crypto and IDX)"
+
+[lib]
+name = "kawanan"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kwn"
+path = "src/main.rs"
+
+[features]
+default = []
+stockbit-trading = ["kawanan-app/stockbit-trading"]
+
+[dependencies]
+kawanan-core = { path = "../kawanan-core" }
+kawanan-app = { path = "../kawanan-app" }
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid.workspace = true
+usage-rs.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+rpassword.workspace = true
+async-trait.workspace = true
+parking_lot.workspace = true
+rand.workspace = true
+rand_chacha.workspace = true
+reqwest.workspace = true
+rayon.workspace = true
+dotenvy.workspace = true
+
+sqlx.workspace = true
+sha2.workspace = true
+base64.workspace = true
+rust_decimal.workspace = true
+futures.workspace = true
+ihsg-cli.workspace = true
+chrono-tz.workspace = true
+axum.workspace = true
+utoipa.workspace = true
+utoipa-axum.workspace = true
+utoipa-scalar.workspace = true
+tower-http.workspace = true
+tokio-stream.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+usage-rs = { workspace = true, features = ["test"] }
+
+[dev-dependencies.tower]
+workspace = true
+features = ["util"]
+
+[dev-dependencies.http-body-util]
+workspace = true

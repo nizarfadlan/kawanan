@@ -1,0 +1,402 @@
+[
+ {
+  "expr": "__import__(\"os\")",
+  "ok": false,
+  "error": "unknown function '__import__'"
+ },
+ {
+  "expr": "close.real",
+  "ok": false,
+  "error": "'Attribute' is not allowed"
+ },
+ {
+  "expr": "close.real()",
+  "ok": false,
+  "error": "unknown function '?'"
+ },
+ {
+  "expr": "open[0]",
+  "ok": false,
+  "error": "'Subscript' is not allowed"
+ },
+ {
+  "expr": "lambda: 1",
+  "ok": false,
+  "error": "'Lambda' is not allowed"
+ },
+ {
+  "expr": "sma(close, x)",
+  "ok": false,
+  "error": "sma(): period must be an integer constant"
+ },
+ {
+  "expr": "sma(close, 0)",
+  "ok": false,
+  "error": "sma(): period must be in 1..1000"
+ },
+ {
+  "expr": "lag(close, -1)",
+  "ok": false,
+  "error": "lag(): period must be an integer constant"
+ },
+ {
+  "expr": "foo(close)",
+  "ok": false,
+  "error": "unknown function 'foo'"
+ },
+ {
+  "expr": "sma(close=1)",
+  "ok": false,
+  "error": "keyword arguments are not supported"
+ },
+ {
+  "expr": "\"text\"",
+  "ok": false,
+  "error": "only numeric constants are allowed"
+ },
+ {
+  "expr": "[1, 2]",
+  "ok": false,
+  "error": "'List' is not allowed"
+ },
+ {
+  "expr": "close if 1 else 2",
+  "ok": false,
+  "error": "'IfExp' is not allowed"
+ },
+ {
+  "expr": "sma(close, 5000)",
+  "ok": false,
+  "error": "sma(): period must be in 1..1000"
+ },
+ {
+  "expr": "",
+  "ok": false,
+  "error": "empty expression"
+ },
+ {
+  "expr": "   ",
+  "ok": false,
+  "error": "empty expression"
+ },
+ {
+  "expr": "close >",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "(close",
+  "ok": false,
+  "error": "syntax error: '(' was never closed"
+ },
+ {
+  "expr": "sma(close)",
+  "ok": false,
+  "error": "sma() takes 2 args (si), got 1"
+ },
+ {
+  "expr": "sma(close,14,3)",
+  "ok": false,
+  "error": "sma() takes 2 args (si), got 3"
+ },
+ {
+  "expr": "sma(close,2.5)",
+  "ok": false,
+  "error": "sma(): period must be an integer constant"
+ },
+ {
+  "expr": "sma(close,close)",
+  "ok": false,
+  "error": "sma(): period must be an integer constant"
+ },
+ {
+  "expr": "bb_upper(close,20,x)",
+  "ok": false,
+  "error": "bb_upper(): expected a numeric constant"
+ },
+ {
+  "expr": "bb_upper(close,20)",
+  "ok": false,
+  "error": "bb_upper() takes 3 args (sif), got 2"
+ },
+ {
+  "expr": "unknown_var > 1",
+  "ok": false,
+  "error": "unknown variable 'unknown_var'. Allowed: open, high, low, close, volume, hl2, hlc3, ret, dow, hour, month"
+ },
+ {
+  "expr": "1 +",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "x = 1",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "close and",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "sma(close,1001)",
+  "ok": false,
+  "error": "sma(): period must be in 1..1000"
+ },
+ {
+  "expr": "sma(close,1000)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "sma(close,-3)",
+  "ok": false,
+  "error": "sma(): period must be an integer constant"
+ },
+ {
+  "expr": "close ** 2",
+  "ok": false,
+  "error": "'Pow' is not allowed"
+ },
+ {
+  "expr": "close % 2",
+  "ok": false,
+  "error": "'Mod' is not allowed"
+ },
+ {
+  "expr": "close // 2",
+  "ok": false,
+  "error": "'FloorDiv' is not allowed"
+ },
+ {
+  "expr": "close @ 2",
+  "ok": false,
+  "error": "'MatMult' is not allowed"
+ },
+ {
+  "expr": "close << 1",
+  "ok": false,
+  "error": "'LShift' is not allowed"
+ },
+ {
+  "expr": "~close",
+  "ok": false,
+  "error": "'Invert' is not allowed"
+ },
+ {
+  "expr": "None",
+  "ok": false,
+  "error": "only numeric constants are allowed"
+ },
+ {
+  "expr": "close is None",
+  "ok": false,
+  "error": "'Is' is not allowed"
+ },
+ {
+  "expr": "close in [1]",
+  "ok": false,
+  "error": "'In' is not allowed"
+ },
+ {
+  "expr": "{1:2}",
+  "ok": false,
+  "error": "'Dict' is not allowed"
+ },
+ {
+  "expr": "sma(close,14)(3)",
+  "ok": false,
+  "error": "unknown function '?'"
+ },
+ {
+  "expr": "(lambda x: x)(1)",
+  "ok": false,
+  "error": "unknown function '?'"
+ },
+ {
+  "expr": "f'{close}'",
+  "ok": false,
+  "error": "'JoinedStr' is not allowed"
+ },
+ {
+  "expr": "close; open",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "a.b.c",
+  "ok": false,
+  "error": "'Attribute' is not allowed"
+ },
+ {
+  "expr": "abs()",
+  "ok": false,
+  "error": "abs() takes 1 args (s), got 0"
+ },
+ {
+  "expr": "abs(close,1)",
+  "ok": false,
+  "error": "abs() takes 1 args (s), got 2"
+ },
+ {
+  "expr": "cross_above(close)",
+  "ok": false,
+  "error": "cross_above() takes 2 args (ss), got 1"
+ },
+ {
+  "expr": "rsi(close,0)",
+  "ok": false,
+  "error": "rsi(): period must be in 1..1000"
+ },
+ {
+  "expr": "adx(0)",
+  "ok": false,
+  "error": "adx(): period must be in 1..1000"
+ },
+ {
+  "expr": "adx(1001)",
+  "ok": false,
+  "error": "adx(): period must be in 1..1000"
+ },
+ {
+  "expr": "adx(close)",
+  "ok": false,
+  "error": "adx(): period must be an integer constant"
+ },
+ {
+  "expr": "vwap(2.0)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "sma(close,1+1+1+1+1+1+1+1+1+1+1)",
+  "ok": false,
+  "error": "sma(): period must be an integer constant"
+ },
+ {
+  "expr": "close > close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close + close",
+  "ok": false,
+  "error": "expression longer than 600 chars"
+ },
+ {
+  "expr": "sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5)",
+  "ok": false,
+  "error": "expression longer than 600 chars"
+ },
+ {
+  "expr": "sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5) + sma(close,5)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "close > 1 && close < 2 || open > 3",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "close > 1 and and",
+  "ok": false,
+  "error": "syntax error: invalid syntax"
+ },
+ {
+  "expr": "1 < close < 5",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "dow == 0",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "zscore(ret,20) < -1.8",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "stoch_k(14) < 20 && rising(close,3)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "1e3 > close",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "0x10 > close",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "1_000 > close",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "1j > close",
+  "ok": false,
+  "error": "only numeric constants are allowed"
+ },
+ {
+  "expr": "True and close > 1",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "not True",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "-(-close)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "close < bb_lower(close,20,2.0)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "macd(close,12,26) > macd_signal(close,12,26,9)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "streak(close > sma(close,10), 3)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "not (close > vwap(20))",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "cross_above(ema(close,12), ema(close,26)) or adx(14) > 25",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "fv_gap(close,60) < -2",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "rsi(close,14) < 30 and close > sma(close,200)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "sma(sma(close,5),5)",
+  "ok": true,
+  "error": null
+ },
+ {
+  "expr": "sma(close,5) > sma(sma(close,5),10)",
+  "ok": true,
+  "error": null
+ }
+]

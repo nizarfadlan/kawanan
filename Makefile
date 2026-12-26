@@ -1,25 +1,22 @@
-.PHONY: install dev test lint demo bench dashboard docker
+.PHONY: build test lint web demo dev-db docker
 
-install:
-	pip install -e ".[all]"
-
-dev:
-	pip install -e ".[all,dev]"
+build:
+	cargo build --release
 
 test:
-	pytest
+	cargo test --workspace
 
 lint:
-	ruff check src tests
+	cargo fmt --check && cargo clippy --workspace --all-targets -- -D warnings
+
+web:
+	cd web && bun install && bun run build
 
 demo:
-	atsa demo
+	cargo run --release -p kawanan -- demo
 
-bench:
-	atsa bench
-
-dashboard:
-	atsa dashboard
+dev-db:
+	docker compose up -d db
 
 docker:
 	docker compose up -d --build

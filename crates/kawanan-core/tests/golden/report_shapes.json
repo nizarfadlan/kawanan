@@ -1,0 +1,693 @@
+{
+ "note": "SHAPE reference only (values not comparable); from the Python reference demo (2 generations, seed 7)",
+ "winners_latest": {
+  "generated_at": "2026-12-24T17:09:17Z",
+  "engine": "ai-trading-strategy-agents",
+  "settings": {
+   "provider": "offline",
+   "model": "quant-templates-v1",
+   "source": "synthetic",
+   "interval": "1d",
+   "fee_bps": 5.0,
+   "slippage_bps": 5.0,
+   "oos_fraction": 0.3
+  },
+  "strategies": [
+   {
+    "id": "c3fa99331dcd",
+    "symbol": "DEMO-D",
+    "name": "Shock reversal: buy 2.0-sigma down bars, hold 2 [new risk management]",
+    "agent": "evolver",
+    "rules": {
+     "entry_long": "zscore(ret,20) < -2.0",
+     "exit_long": null,
+     "entry_short": null,
+     "exit_short": null,
+     "stop_loss": 0.12,
+     "take_profit": null,
+     "max_hold_bars": 20
+    },
+    "thesis": "Evolved from a leader: new risk management. Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=4.07).",
+    "signal_now": "LONG",
+    "metrics": {
+     "sharpe_in_sample": 2.314,
+     "sharpe_out_of_sample": 2.322,
+     "deflated_sharpe": 0.974,
+     "cagr": 0.3428,
+     "max_drawdown": 0.1246,
+     "trades": 38,
+     "win_rate": 0.816,
+     "walk_forward_positive": 1.0
+    },
+    "score": 2.3427,
+    "variants": 1
+   },
+   {
+    "id": "72a388582650",
+    "symbol": "DEMO-C",
+    "name": "Shock reversal: buy 2.0-sigma down bars, hold 5",
+    "agent": "mean_reversion_sniper",
+    "rules": {
+     "entry_long": "zscore(ret,20) < -2.0",
+     "exit_long": null,
+     "entry_short": null,
+     "exit_short": null,
+     "stop_loss": 0.05,
+     "take_profit": null,
+     "max_hold_bars": 5
+    },
+    "thesis": "Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=5.93).",
+    "signal_now": "FLAT",
+    "metrics": {
+     "sharpe_in_sample": 2.115,
+     "sharpe_out_of_sample": 2.198,
+     "deflated_sharpe": 0.993,
+     "cagr": 0.1951,
+     "max_drawdown": 0.088,
+     "trades": 47,
+     "win_rate": 0.787,
+     "walk_forward_positive": 1.0
+    },
+    "score": 2.162,
+    "variants": 2
+   },
+   {
+    "id": "3a2e7d0a9f5e",
+    "symbol": "DEMO-D",
+    "name": "EMA 50/200 trend + ADX>20",
+    "agent": "momentum_hunter",
+    "rules": {
+     "entry_long": "ema(close,50) > ema(close,200) and adx(14) > 20",
+     "exit_long": null,
+     "entry_short": "ema(close,50) < ema(close,200) and adx(14) > 20",
+     "exit_short": null,
+     "stop_loss": 0.1,
+     "take_profit": null,
+     "max_hold_bars": null
+    },
+    "thesis": "Time-series momentum: trends persist once established and confirmed by trend strength.",
+    "signal_now": "LONG",
+    "metrics": {
+     "sharpe_in_sample": 2.707,
+     "sharpe_out_of_sample": 1.316,
+     "deflated_sharpe": 0.962,
+     "cagr": 0.4749,
+     "max_drawdown": 0.1969,
+     "trades": 29,
+     "win_rate": 0.69,
+     "walk_forward_positive": 1.0
+    },
+    "score": 1.8788,
+    "variants": 2
+   }
+  ],
+  "pair_strategies": [],
+  "portfolio": {
+   "plan": {
+    "schema_version": 2,
+    "strategies": [
+     {
+      "key": "DEMO-D|c3fa99331dcd",
+      "symbol": "DEMO-D",
+      "kind": "single",
+      "spec": {
+       "name": "Shock reversal: buy 2.0-sigma down bars, hold 2 [new risk management]",
+       "thesis": "Evolved from a leader: new risk management. Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=4.07).",
+       "agent": "evolver",
+       "generation": 2,
+       "parent_id": "368f2a90027d",
+       "entry_long": "zscore(ret,20) < -2.0",
+       "stop_loss": 0.12,
+       "max_hold_bars": 20
+      },
+      "sizing": {
+       "mode": "unit",
+       "scale": 1.0,
+       "target_annual_vol": 0.1,
+       "volatility_lookback": 20,
+       "max_exposure": 1.0
+      }
+     },
+     {
+      "key": "DEMO-C|72a388582650",
+      "symbol": "DEMO-C",
+      "kind": "single",
+      "spec": {
+       "name": "Shock reversal: buy 2.0-sigma down bars, hold 5",
+       "thesis": "Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=5.93).",
+       "agent": "mean_reversion_sniper",
+       "generation": 1,
+       "entry_long": "zscore(ret,20) < -2.0",
+       "stop_loss": 0.05,
+       "max_hold_bars": 5
+      },
+      "sizing": {
+       "mode": "unit",
+       "scale": 1.0,
+       "target_annual_vol": 0.1,
+       "volatility_lookback": 20,
+       "max_exposure": 1.0
+      }
+     },
+     {
+      "key": "DEMO-D|3a2e7d0a9f5e",
+      "symbol": "DEMO-D",
+      "kind": "single",
+      "spec": {
+       "name": "EMA 50/200 trend + ADX>20",
+       "thesis": "Time-series momentum: trends persist once established and confirmed by trend strength.",
+       "agent": "momentum_hunter",
+       "generation": 2,
+       "entry_long": "ema(close,50) > ema(close,200) and adx(14) > 20",
+       "entry_short": "ema(close,50) < ema(close,200) and adx(14) > 20",
+       "stop_loss": 0.1
+      },
+      "sizing": {
+       "mode": "unit",
+       "scale": 1.0,
+       "target_annual_vol": 0.1,
+       "volatility_lookback": 20,
+       "max_exposure": 1.0
+      }
+     }
+    ],
+    "capital_weights": {
+     "DEMO-D|c3fa99331dcd": 0.05,
+     "DEMO-C|72a388582650": 0.05,
+     "DEMO-D|3a2e7d0a9f5e": 0.05
+    },
+    "config": {
+     "max_strategies": 10,
+     "max_abs_correlation": 0.7,
+     "min_overlap_bars": 60,
+     "sizing_mode": "fractional_kelly",
+     "target_annual_vol": 0.1,
+     "kelly_fraction": 0.25,
+     "max_gross_exposure": 0.5,
+     "max_symbol_exposure": 0.1,
+     "pairs": []
+    },
+    "development_start": 1444348800000,
+    "development_end": 1663891200000,
+    "holdout_start": 1663891200000,
+    "holdout_end": 1724803200001,
+    "run_id": 1,
+    "source": "synthetic",
+    "feed": null,
+    "adjustment": null,
+    "interval": "1d",
+    "id": "c35143c266e1dd0a4ba33968",
+    "validation": {
+     "development": {
+      "status": "passed",
+      "passed": true,
+      "observations": 2016,
+      "metrics": {
+       "total_return": 0.39914299889167304,
+       "cagr": 0.042897944476058436,
+       "ann_vol": 0.01355073666548014,
+       "sharpe": 3.10673198344115,
+       "sortino": 5.933480198973423,
+       "max_drawdown": 0.00797006378333076,
+       "calmar": 5.382384086533747,
+       "exposure": 0.7861042183622828,
+       "turnover_per_year": 1.5631980034059456
+      },
+      "cpcv_path_sharpes": [
+       3.040797654044541,
+       3.040797654044541,
+       3.040797654044541,
+       3.040797654044541,
+       3.040797654044541
+      ],
+      "cpcv_median_sharpe": 3.040797654044541,
+      "cpcv_positive_paths": 1.0,
+      "folds": [
+       {
+        "test_groups": [
+         0,
+         1
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         0,
+         2
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         0,
+         3
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         0,
+         4
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         0,
+         5
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         1,
+         2
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         1,
+         3
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         1,
+         4
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         1,
+         5
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         2,
+         3
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         2,
+         4
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         2,
+         5
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         3,
+         4
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         3,
+         5
+        ],
+        "valid": true,
+        "error": null
+       },
+       {
+        "test_groups": [
+         4,
+         5
+        ],
+        "valid": true,
+        "error": null
+       }
+      ],
+      "weights": "frozen_full_development"
+     },
+     "final_holdout": {
+      "status": "passed",
+      "passed": true,
+      "metrics_passed": true,
+      "observations": 504,
+      "start": 1663891200000,
+      "end": 1724803200000,
+      "prior_end": null,
+      "later_sessions": 504,
+      "consumed_end": 1724803200000,
+      "sharpe": 1.2525141534355118,
+      "max_drawdown": 0.005718144387860669,
+      "total_return": 0.027460692478137982
+     },
+     "research_run_status": "ok"
+    },
+    "eligible": true,
+    "reasons": [],
+    "target_weights": {
+     "DEMO-D": 0.05,
+     "DEMO-C": 0.0
+    },
+    "component_contributions": {
+     "DEMO-D|c3fa99331dcd": {
+      "DEMO-D": 0.05
+     },
+     "DEMO-C|72a388582650": {
+      "DEMO-C": 0.0
+     },
+     "DEMO-D|3a2e7d0a9f5e": {
+      "DEMO-D": 0.05
+     }
+    },
+    "payload_hash": "c3af95332a5220e56e1f68f125c9275de914170c6da5424c16b0f04721543ca9"
+   },
+   "evaluation": {
+    "portfolio_id": "c35143c266e1dd0a4ba33968",
+    "start": 1663891200000,
+    "end": 1724803200000,
+    "observations": 504,
+    "metrics": {
+     "total_return": 0.027460692478137982,
+     "cagr": 0.0136373574795563,
+     "ann_vol": 0.010861641028324417,
+     "sharpe": 1.2525141534355118,
+     "sortino": 2.2702793427536654,
+     "max_drawdown": 0.005718144387860669,
+     "calmar": 2.3849270942699037,
+     "exposure": 0.6170634920634921,
+     "turnover_per_year": 2.0931421117915314
+    },
+    "target_weights": {
+     "DEMO-D": 0.05,
+     "DEMO-C": 0.0
+    },
+    "turnover": 4.186284223583063,
+    "transaction_costs": 0.004236203253596969,
+    "development_end": 1663891200000,
+    "holdout_start": 1663891200000,
+    "holdout_end": 1724803200001,
+    "valid": true,
+    "reasons": []
+   }
+  },
+  "news": []
+ },
+ "portfolio_plan": {
+  "schema_version": 2,
+  "strategies": [
+   {
+    "key": "DEMO-D|c3fa99331dcd",
+    "symbol": "DEMO-D",
+    "kind": "single",
+    "spec": {
+     "name": "Shock reversal: buy 2.0-sigma down bars, hold 2 [new risk management]",
+     "thesis": "Evolved from a leader: new risk management. Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=4.07).",
+     "agent": "evolver",
+     "generation": 2,
+     "parent_id": "368f2a90027d",
+     "entry_long": "zscore(ret,20) < -2.0",
+     "stop_loss": 0.12,
+     "max_hold_bars": 20
+    },
+    "sizing": {
+     "mode": "unit",
+     "scale": 1.0,
+     "target_annual_vol": 0.1,
+     "volatility_lookback": 20,
+     "max_exposure": 1.0
+    }
+   },
+   {
+    "key": "DEMO-C|72a388582650",
+    "symbol": "DEMO-C",
+    "kind": "single",
+    "spec": {
+     "name": "Shock reversal: buy 2.0-sigma down bars, hold 5",
+     "thesis": "Event study shows forced selling overshoots: after shock down-bars the next bars recover (t=5.93).",
+     "agent": "mean_reversion_sniper",
+     "generation": 1,
+     "entry_long": "zscore(ret,20) < -2.0",
+     "stop_loss": 0.05,
+     "max_hold_bars": 5
+    },
+    "sizing": {
+     "mode": "unit",
+     "scale": 1.0,
+     "target_annual_vol": 0.1,
+     "volatility_lookback": 20,
+     "max_exposure": 1.0
+    }
+   },
+   {
+    "key": "DEMO-D|3a2e7d0a9f5e",
+    "symbol": "DEMO-D",
+    "kind": "single",
+    "spec": {
+     "name": "EMA 50/200 trend + ADX>20",
+     "thesis": "Time-series momentum: trends persist once established and confirmed by trend strength.",
+     "agent": "momentum_hunter",
+     "generation": 2,
+     "entry_long": "ema(close,50) > ema(close,200) and adx(14) > 20",
+     "entry_short": "ema(close,50) < ema(close,200) and adx(14) > 20",
+     "stop_loss": 0.1
+    },
+    "sizing": {
+     "mode": "unit",
+     "scale": 1.0,
+     "target_annual_vol": 0.1,
+     "volatility_lookback": 20,
+     "max_exposure": 1.0
+    }
+   }
+  ],
+  "capital_weights": {
+   "DEMO-D|c3fa99331dcd": 0.05,
+   "DEMO-C|72a388582650": 0.05,
+   "DEMO-D|3a2e7d0a9f5e": 0.05
+  },
+  "config": {
+   "max_strategies": 10,
+   "max_abs_correlation": 0.7,
+   "min_overlap_bars": 60,
+   "sizing_mode": "fractional_kelly",
+   "target_annual_vol": 0.1,
+   "kelly_fraction": 0.25,
+   "max_gross_exposure": 0.5,
+   "max_symbol_exposure": 0.1,
+   "pairs": []
+  },
+  "development_start": 1444348800000,
+  "development_end": 1663891200000,
+  "holdout_start": 1663891200000,
+  "holdout_end": 1724803200001,
+  "run_id": 1,
+  "source": "synthetic",
+  "feed": null,
+  "adjustment": null,
+  "interval": "1d",
+  "id": "c35143c266e1dd0a4ba33968",
+  "validation": {
+   "development": {
+    "status": "passed",
+    "passed": true,
+    "observations": 2016,
+    "metrics": {
+     "total_return": 0.39914299889167304,
+     "cagr": 0.042897944476058436,
+     "ann_vol": 0.01355073666548014,
+     "sharpe": 3.10673198344115,
+     "sortino": 5.933480198973423,
+     "max_drawdown": 0.00797006378333076,
+     "calmar": 5.382384086533747,
+     "exposure": 0.7861042183622828,
+     "turnover_per_year": 1.5631980034059456
+    },
+    "cpcv_path_sharpes": [
+     3.040797654044541,
+     3.040797654044541,
+     3.040797654044541,
+     3.040797654044541,
+     3.040797654044541
+    ],
+    "cpcv_median_sharpe": 3.040797654044541,
+    "cpcv_positive_paths": 1.0,
+    "folds": [
+     {
+      "test_groups": [
+       0,
+       1
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       0,
+       2
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       0,
+       3
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       0,
+       4
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       0,
+       5
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       1,
+       2
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       1,
+       3
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       1,
+       4
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       1,
+       5
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       2,
+       3
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       2,
+       4
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       2,
+       5
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       3,
+       4
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       3,
+       5
+      ],
+      "valid": true,
+      "error": null
+     },
+     {
+      "test_groups": [
+       4,
+       5
+      ],
+      "valid": true,
+      "error": null
+     }
+    ],
+    "weights": "frozen_full_development"
+   },
+   "final_holdout": {
+    "status": "passed",
+    "passed": true,
+    "metrics_passed": true,
+    "observations": 504,
+    "start": 1663891200000,
+    "end": 1724803200000,
+    "prior_end": null,
+    "later_sessions": 504,
+    "consumed_end": 1724803200000,
+    "sharpe": 1.2525141534355118,
+    "max_drawdown": 0.005718144387860669,
+    "total_return": 0.027460692478137982
+   },
+   "research_run_status": "ok"
+  },
+  "eligible": true,
+  "reasons": [],
+  "target_weights": {
+   "DEMO-D": 0.05,
+   "DEMO-C": 0.0
+  },
+  "component_contributions": {
+   "DEMO-D|c3fa99331dcd": {
+    "DEMO-D": 0.05
+   },
+   "DEMO-C|72a388582650": {
+    "DEMO-C": 0.0
+   },
+   "DEMO-D|3a2e7d0a9f5e": {
+    "DEMO-D": 0.05
+   }
+  },
+  "payload_hash": "c3af95332a5220e56e1f68f125c9275de914170c6da5424c16b0f04721543ca9"
+ }
+}

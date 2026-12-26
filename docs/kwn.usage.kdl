@@ -1,0 +1,283 @@
+name kwn
+bin kwn
+version "0.1.0"
+about "Kawanan: a swarm of AI quants that finds, backtests and filters trading strategies 24/7 (crypto and IDX). Works with any LLM."
+subcommand_required #true
+flag "-c --config" help="YAML config (default ./kwn.yaml)" global=#true {
+    arg <CONFIG>
+}
+flag --user help="Email of the database user to act as (default: the only user)" global=#true env=KWN_USER {
+    arg <USER>
+}
+flag "-h --help" help="Print help" action=help builtin=#true
+flag "-V --version" help="Print version" action=version builtin=#true
+cmd demo help="60-second zero-setup demo: offline agents on a synthetic market with planted edges. No API key, no database." {
+    flag --generations help="evolution rounds" default="4" {
+        arg <GENERATIONS>
+    }
+    flag --seed help="random seed (deterministic demo)" default="7" {
+        arg <SEED>
+    }
+    flag --workdir help="where the demo reports go" default=.kwn-demo {
+        arg <WORKDIR>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd run help="Run the strategy hunt (one cycle, or 24/7 with --forever)." {
+    flag --provider help="gemini | openai | anthropic | openrouter | ollama | offline ..." {
+        arg <PROVIDER>
+    }
+    flag --model help="model id, e.g. gemini-4-neon" {
+        arg <MODEL>
+    }
+    flag --symbols help="comma separated, e.g. BTCUSDT,ETHUSDT or BBCA.JK,BBRI.JK" {
+        arg <SYMBOLS>
+    }
+    flag --source help="synthetic | csv | yahoo | binance | ajaib | stockbit" {
+        arg <SOURCE>
+    }
+    flag --interval help="1d, 4h, 1h ..." {
+        arg <INTERVAL>
+    }
+    flag --start help="history start date YYYY-MM-DD" {
+        arg <START>
+    }
+    flag --generations help="evolution rounds per cycle" {
+        arg <GENERATIONS>
+    }
+    flag --forever help="run 24/7: hunt, sleep, refresh data, repeat"
+    flag --every help="minutes between cycles in --forever mode" {
+        arg <EVERY>
+    }
+    flag --parallel help="symbols hunted at the same time" {
+        arg <PARALLEL>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd live help="Full-screen live command center: market tape, agent swarm, backtest feed, gate funnel, winners." {
+    flag --provider help="gemini | openai | anthropic | openrouter | ollama | offline ..." {
+        arg <PROVIDER>
+    }
+    flag --model help="model id, e.g. gemini-4-neon" {
+        arg <MODEL>
+    }
+    flag --symbols help="comma separated, e.g. BTCUSDT,ETHUSDT,SOLUSDT" {
+        arg <SYMBOLS>
+    }
+    flag --source help="synthetic | csv | yahoo | binance | ajaib | stockbit" {
+        arg <SOURCE>
+    }
+    flag --interval help="1d, 4h, 1h ..." {
+        arg <INTERVAL>
+    }
+    flag --generations help="evolution rounds per cycle" {
+        arg <GENERATIONS>
+    }
+    flag --parallel help="symbols hunted at the same time" default="3" {
+        arg <PARALLEL>
+    }
+    flag --forever help="keep hunting 24/7"
+    flag --demo help="no API key, no database: offline agents on the synthetic market"
+    flag --fps help="screen refresh rate" default="12" {
+        arg <FPS>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd research help="Live market research brief: regime, fair value, mispricing, seasonality (what the agents see)." {
+    flag --source help="synthetic | csv | yahoo | binance | ajaib | stockbit" {
+        arg <SOURCE>
+    }
+    flag --interval {
+        arg <INTERVAL>
+    }
+    flag --json help="print the raw brief JSON"
+    flag "-h --help" help="Print help" action=help builtin=#true
+    arg <SYMBOL> help="symbol to analyse"
+}
+cmd backtest help="Backtest single or pair JSON specs through the development robustness gate." {
+    flag --symbol help="symbol (default: first configured)" {
+        arg <SYMBOL>
+    }
+    flag --source help="synthetic | csv | yahoo | binance | ajaib | stockbit" {
+        arg <SOURCE>
+    }
+    flag --interval {
+        arg <INTERVAL>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+    arg <STRATEGY_FILE> help="JSON file with one strategy (or a list)"
+}
+cmd leaderboard help="Best strategies found so far (persisted across runs)." {
+    flag --top help=rows default="20" {
+        arg <TOP>
+    }
+    flag --symbol {
+        arg <SYMBOL>
+    }
+    flag --all help="include rejected strategies"
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd signals help="What should each winning strategy hold right now? (re-computed on the latest data)." {
+    flag --top default="10" {
+        arg <TOP>
+    }
+    flag --json
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd portfolio help="Read the immutable portfolio from the latest successful run or one run ID." {
+    flag --run-id {
+        arg <RUN_ID>
+    }
+    flag --json
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd trade help="Preview one execution cycle of a frozen portfolio; --submit places orders." {
+    flag --account help="broker account id (see `kwn broker list`)" required=#true {
+        arg <ACCOUNT>
+    }
+    flag --submit help="allow orders; omitted means read-only preview"
+    flag --forever help="poll and reconcile every configured interval"
+    flag --json
+    flag "-h --help" help="Print help" action=help builtin=#true
+    arg <PORTFOLIO> help="portfolio id, or an immutable portfolio JSON artifact file"
+}
+cmd export help="Export winning strategies as JSON for your trading bot." {
+    flag --top default="50" {
+        arg <TOP>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+    arg "[PATH]" help="output file" default=winners.json
+}
+cmd bench help="Measure raw backtest throughput on this machine." {
+    flag --strategies help="how many strategies to backtest" default="1000" {
+        arg <STRATEGIES>
+    }
+    flag --bars help="bars per backtest (2520 = 10y daily)" default="2520" {
+        arg <BARS>
+    }
+    flag --workers help="threads (0 = all cores)" default="0" {
+        arg <WORKERS>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd providers help="List supported LLM providers and whether their API key is set." {
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd init help="Create kwn.yaml and .env in the current folder." {
+    flag --force help="overwrite existing files"
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd serve help="Start the HTTP API and web UI." {
+    flag --host default="127.0.0.1" {
+        arg <HOST>
+    }
+    flag --port default="8000" {
+        arg <PORT>
+    }
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd migrate help="Apply database migrations." {
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd openapi help="Print the OpenAPI spec as JSON (no database needed)." {
+    flag "-h --help" help="Print help" action=help builtin=#true
+}
+cmd user help="Manage users." subcommand_required=#true {
+    flag "-h --help" help="Print help" action=help builtin=#true
+    cmd add help="Create a user (prompts for the password)." {
+        flag --admin help="make the user an admin"
+        flag --password-stdin help="read the password from one line of stdin instead of prompting"
+        flag "-h --help" help="Print help" action=help builtin=#true
+        arg <EMAIL>
+    }
+    cmd list help="List users." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd passwd help="Change a user's password (prompts for it)." {
+        flag --password-stdin help="read the password from one line of stdin instead of prompting"
+        flag "-h --help" help="Print help" action=help builtin=#true
+        arg <EMAIL>
+    }
+}
+cmd broker help="Manage broker accounts." subcommand_required=#true {
+    flag "-h --help" help="Print help" action=help builtin=#true
+    cmd list help="List broker accounts." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd add help="Add a broker account (prompts for its credentials)." {
+        flag --venue help="paper | binance | ajaib | stockbit" required=#true {
+            arg <VENUE> {
+                choices paper binance ajaib stockbit
+            }
+        }
+        flag --env help="paper | testnet | demo | live  (Ajaib/Stockbit testnet is a simulator on real market data)" required=#true {
+            arg <ENV> {
+                choices paper testnet demo live
+            }
+        }
+        flag --label required=#true {
+            arg <LABEL>
+        }
+        flag --initial-cash help="starting cash of a simulated account (paper, or the Ajaib/Stockbit testnet simulator)" {
+            arg <INITIAL_CASH>
+        }
+        flag --currency help="base currency (default USDT; IDR for stockbit)" {
+            arg <CURRENCY>
+        }
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd enable-live help="Allow real orders on a live account (re-verifies your password)." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+        arg <ID> help="broker account id"
+    }
+}
+cmd news help="Fetch and list news." subcommand_required=#true {
+    flag "-h --help" help="Print help" action=help builtin=#true
+    cmd fetch help="Fetch every news source now and store the items." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd list help="List stored news, newest first." {
+        flag --market help="idx | crypto | global" {
+            arg <MARKET>
+        }
+        flag --symbol {
+            arg <SYMBOL>
+        }
+        flag --limit default="20" {
+            arg <LIMIT>
+        }
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+}
+cmd calendar help="Fetch and list the economic and IDX calendars." subcommand_required=#true {
+    flag "-h --help" help="Print help" action=help builtin=#true
+    cmd fetch help="Fetch the economic calendar, IDX corporate actions and holidays now." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd list help="List stored calendar events." {
+        flag --kind help="economic | corporate_action | holiday" {
+            arg <KIND> {
+                choices economic corporate_action holiday
+            }
+        }
+        flag --from help="from date YYYY-MM-DD" {
+            arg <FROM>
+        }
+        flag --to help="to date YYYY-MM-DD (inclusive)" {
+            arg <TO>
+        }
+        flag --limit default="50" {
+            arg <LIMIT>
+        }
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+}
+cmd stockbit help="Manage your Stockbit session (IDX data and unofficial trading)." subcommand_required=#true {
+    flag "-h --help" help="Print help" action=help builtin=#true
+    cmd login help="Store a Stockbit session pasted on stdin (cURL, Cookie header, refresh token or credentialStorage value)." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+    cmd status help="Show whether a usable session is stored." {
+        flag "-h --help" help="Print help" action=help builtin=#true
+    }
+}
