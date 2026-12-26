@@ -1,22 +1,18 @@
 # secrets
 .env
 # runtime state
-.atsa/
-.atsa-demo/
-.atsa-example/
 state/
 reports/
-atsa.yaml
-winners.json
-# python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-build/
-dist/
-.venv/
-venv/
 # os
 .DS_Store
+
+# rust / web / kawanan
+target/
+target-*/
+web/node_modules/
+web/dist/
+.kawanan/
+kwn.yaml
+
+# private notes and credentials guide (never commit)
+private/
