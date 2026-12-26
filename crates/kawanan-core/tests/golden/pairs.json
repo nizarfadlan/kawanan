@@ -1,0 +1,183 @@
+{
+ "source_config": "the example config portfolio.pairs[0] with SPY/QQQ remapped to DEMO-A/DEMO-B",
+ "example_pair_params": {
+  "kind": "pair",
+  "symbol_a": "SPY",
+  "symbol_b": "QQQ",
+  "hedge_lookback": 60,
+  "entry_z": 2.0,
+  "exit_z": 0.5,
+  "max_hold_bars": null
+ },
+ "pair_strategy": {
+  "kind": "pair",
+  "name": "unnamed",
+  "thesis": "",
+  "agent": "manual",
+  "generation": 1,
+  "symbol_a": "DEMO-A",
+  "symbol_b": "DEMO-B",
+  "hedge_lookback": 60,
+  "entry_z": 2.0,
+  "exit_z": 0.5
+ },
+ "backtest": {
+  "fee_bps": 5.0,
+  "slippage_bps": 5.0,
+  "allow_short": true,
+  "oos_fraction": 0.3,
+  "wf_folds": 5,
+  "sizing_mode": "unit",
+  "target_annual_vol": 0.1,
+  "volatility_lookback": 20,
+  "kelly_fraction": 0.25,
+  "max_exposure": 1.0,
+  "final_holdout_fraction": 0.2,
+  "cpcv_groups": 6,
+  "cpcv_test_groups": 2,
+  "cpcv_embargo_fraction": 0.01
+ },
+ "gate": {
+  "min_trades": 20,
+  "min_sharpe_is": 0.5,
+  "min_sharpe_oos": 0.5,
+  "max_drawdown": 0.35,
+  "min_wf_positive": 0.6,
+  "min_dsr": 0.9,
+  "min_stress_sharpe": 0.25,
+  "min_cpcv_median_sharpe": 0.0,
+  "min_cpcv_positive_paths": 0.6
+ },
+ "periods_per_year": 252.0,
+ "bars_files": [
+  "bars_demo_a.csv",
+  "bars_demo_b.csv"
+ ],
+ "bars_slice": {
+  "development_end_ts_ms": 1663891200000,
+  "note": "bars with ts < development_end_ts_ms (first 2016 rows)"
+ },
+ "evaluation": {
+  "id": "3b17798e2f98",
+  "kind": "pair",
+  "symbol": "DEMO-A/DEMO-B",
+  "name": "unnamed",
+  "agent": "manual",
+  "generation": 1,
+  "spec": {
+   "kind": "pair",
+   "name": "unnamed",
+   "thesis": "",
+   "agent": "manual",
+   "generation": 1,
+   "symbol_a": "DEMO-A",
+   "symbol_b": "DEMO-B",
+   "hedge_lookback": 60,
+   "entry_z": 2.0,
+   "exit_z": 0.5
+  },
+  "full": {
+   "total_return": -0.4479780303281561,
+   "cagr": -0.07372891066847764,
+   "ann_vol": 0.12701469736785376,
+   "sharpe": -0.5388806599763153,
+   "sortino": -0.705439450817644,
+   "max_drawdown": 0.5766210049612032,
+   "calmar": -0.1278637268398475,
+   "trades": 56,
+   "win_rate": 0.6607142857142857,
+   "profit_factor": 0.6074169996437214,
+   "avg_trade": -0.009055813082745483,
+   "exposure": 0.4465473145780051,
+   "turnover_per_year": 14.621476686892194
+  },
+  "in_sample": {
+   "total_return": -0.5260728044961607,
+   "cagr": -0.12850947688337389,
+   "ann_vol": 0.12313027183391803,
+   "sharpe": -1.0550770779433685,
+   "sortino": -1.3679439405313192,
+   "max_drawdown": 0.5766210049612032,
+   "calmar": -0.22286645088834459,
+   "trades": 37,
+   "win_rate": 0.5945945945945946,
+   "profit_factor": 0.4056349004250853,
+   "avg_trade": -0.018093278204994637,
+   "exposure": 0.48464912280701755,
+   "turnover_per_year": 13.44736842105263
+  },
+  "out_of_sample": {
+   "total_return": 0.16478221741417842,
+   "cagr": 0.06767473254356338,
+   "ann_vol": 0.13531583266168795,
+   "sharpe": 0.5527864851783312,
+   "sortino": 0.7358076003338675,
+   "max_drawdown": 0.14201101379957226,
+   "calmar": 0.47654566172646545,
+   "trades": 19,
+   "win_rate": 0.7894736842105263,
+   "profit_factor": 1.9779982102680373,
+   "avg_trade": 0.00851560147903006,
+   "exposure": 0.3577512776831346,
+   "turnover_per_year": 16.313458262350935
+  },
+  "wf_sharpes": [
+   -1.6736051766547606,
+   -0.6085921670522307,
+   -1.1118346093899447,
+   0.01374190084211025,
+   0.5663468736223306
+  ],
+  "wf_positive": 0.4,
+  "stress_sharpe": -0.6539896836931409,
+  "benchmark_sharpe": 0.0,
+  "dsr": 0.06298631213188582,
+  "trials_eff": 1,
+  "cluster": 0,
+  "variants": 1,
+  "checks": {
+   "trades": true,
+   "sharpe_is": false,
+   "sharpe_oos": true,
+   "drawdown": false,
+   "walk_forward": false,
+   "cost_stress": false,
+   "cpcv": false,
+   "deflated_sharpe": false
+  },
+  "passed": false,
+  "score": -0.002896856283518856,
+  "reasons": [
+   "CPCV: median Sharpe -0.5755353559756465 / positive paths 0.0 below 0.00 / 60%",
+   "in-sample Sharpe -1.06 < 0.5",
+   "max drawdown 58% > 35%",
+   "walk-forward: only 40% of periods profitable",
+   "dies under 2x costs (Sharpe -0.65)",
+   "deflated Sharpe 0.06 < 0.9 (likely luck)"
+  ],
+  "current_position": 0,
+  "next_position": 0,
+  "target_weights": {
+   "DEMO-A": 0.0,
+   "DEMO-B": 0.0
+  },
+  "component_sizing": {
+   "mode": "unit",
+   "scale": 1.0,
+   "target_annual_vol": 0.1,
+   "volatility_lookback": 20,
+   "max_exposure": 1.0
+  },
+  "cpcv_path_sharpes": [
+   -0.5755353559756465,
+   -0.5755353559756465,
+   -0.5755353559756465,
+   -0.5755353559756465,
+   -0.5755353559756465
+  ],
+  "cpcv_median_sharpe": -0.5755353559756465,
+  "cpcv_positive_paths": 0.0,
+  "final_holdout": null,
+  "error": null
+ }
+}

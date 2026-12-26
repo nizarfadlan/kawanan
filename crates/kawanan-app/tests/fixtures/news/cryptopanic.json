@@ -1,0 +1,4 @@
+{"count":2,"next":null,"previous":null,"results":[
+ {"id":1,"kind":"news","title":"Bitcoin ETF inflows hit a monthly high","description":"Spot ETFs pulled in fresh capital.","published_at":"2026-12-25T01:10:00Z","created_at":"2026-12-25T01:11:00Z","slug":"bitcoin-etf-inflows","url":"https://cryptopanic.com/news/1/bitcoin-etf-inflows/","original_url":"https://example-crypto.com/btc-etf-inflows","source":{"title":"Example Crypto","domain":"example-crypto.com"},"instruments":[{"code":"BTC","title":"Bitcoin"}]},
+ {"id":2,"kind":"news","title":"Solana and Ether rally together","published_at":"2026-12-25T00:40:00Z","slug":"sol-eth-rally","url":"https://cryptopanic.com/news/2/sol-eth-rally/","source":{"title":"Example Crypto","domain":"example-crypto.com"},"instruments":[{"code":"SOL"},{"code":"ETH"}]}
+]}
